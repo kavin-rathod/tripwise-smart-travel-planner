@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TripWise</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>TripWise</h1>
+  <form id="searchForm" novalidate>
+    <input id="cityInput" placeholder="Search destination" autocomplete="off">
+    <button>Search</button>
+  </form>
+  <span id="selectedName">No destination</span>
+  <span id="loader" hidden>Loading...</span>
+  <button id="refreshBtn">Refresh</button>
+  <button data-view="trips">Saved Trips</button>
+  <button data-view="compare">Compare Destinations</button>
+  <button id="themeBtn">Theme</button>
+</header>
+<div id="toast" role="status" hidden></div>
+<div class="layout">
+<nav>
+  <button data-view="dashboard" class="active">Dashboard</button>
+  <button data-view="search">Search Destinations</button>
+  <button data-view="trips">Saved Trips</button>
+  <button data-view="compare">Compare Destinations</button>
+  <button data-view="itinerary">Itinerary</button>
+  <button data-view="settings">Settings</button>
+</nav>
+<main>
+  <section id="dashboard" class="view">
+    <div id="searchMsg">Search for a city to begin.</div>
+    <div id="results"></div>
+    <div id="weatherMsg"></div>
+    <div id="weatherBox"></div>
+    <div class="box">
+      <h3>Currency converter</h3>
+      <form id="currencyForm" novalidate>
+        <input id="amount" placeholder="Amount">
+        <select id="from"></select>
+        <select id="to"></select>
+        <button id="convertBtn">Convert</button>
+      </form>
+      <div id="currencyMsg">Enter an amount to convert.</div>
+    </div>
+    <div id="summary" class="box"></div>
+  </section>
+  <section id="itinerary" class="view" hidden>
+    <div id="budget" class="box"></div>
+    <div class="box">
+      <button id="addBtn">Add activity</button>
+      <button id="exportBtn">Export trip</button>
+      <button id="printBtn">Print itinerary</button>
+      <label>Date <input type="date" id="filterDate"></label>
+      <label>Category <select id="filterCat"></select></label>
+    </div>
+    <div id="activities"></div>
+  </section>
+  <section id="trips" class="view" hidden>
+    <form id="tripForm" class="box" novalidate>
+      <h3 id="tripTitle">New trip</h3>
+      <label>Name <input id="tName"></label>
+      <label>Start date <input type="date" id="tStart"></label>
+      <label>End date <input type="date" id="tEnd"></label>
+      <label>Budget (INR) <input type="number" id="tBudget" min="0"></label>
+      <label>Notes <input id="tNotes"></label>
+      <div id="tripError" class="error"></div>
+      <button>Save trip</button>
+      <button type="button" id="cancelTrip">Clear</button>
+    </form>
+    <div id="tripList"></div>
+  </section>
+  <section id="compare" class="view" hidden>
+    <form id="compareForm" class="box" novalidate>
+      <input id="cityA" placeholder="First city">
+      <input id="cityB" placeholder="Second city">
+      <button>Compare</button>
+    </form>
+    <div class="grid">
+      <div id="colA" class="box">No city yet.</div>
+      <div id="colB" class="box">No city yet.</div>
+    </div>
+  </section>
+  <section id="settings" class="view" hidden>
+    <div class="box">
+      <button id="themeBtn2">Toggle dark mode</button>
+      <h3>Favourite destinations</h3>
+      <div id="favList"></div>
+    </div>
+  </section>
+  <p>Weather and city data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. Rates by <a href="https://frankfurter.dev/">Frankfurter</a>.</p>
+</main>
+</div>
+<dialog id="modal">
+  <form id="actForm" novalidate>
+    <h3>Activity</h3>
+    <label>Title <input id="aTitle"></label>
+    <label>Date <input type="date" id="aDate"></label>
+    <label>Start <input type="time" id="aStart"></label>
+    <label>End <input type="time" id="aEnd"></label>
+    <label>Location <input id="aPlace"></label>
+    <label>Category <select id="aCat"></select></label>
+    <label>Cost (INR) <input type="number" id="aCost"></label>
+    <label>Notes <input id="aNotes"></label>
+    <div id="actError" class="error"></div>
+    <button>Save</button>
+    <button type="button" id="closeBtn">Cancel</button>
+  </form>
+</dialog>
+</body>
+</html>
