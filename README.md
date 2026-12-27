@@ -41,7 +41,8 @@ Trips, destinations, activities, budgets, favourites, theme and the current trip
 Search needs 2 characters. Amounts must be positive and currencies different. Activities need title, date, times and location, the end must be after the start, and cost cannot be negative. Trips need a name and valid dates. Failed requests show a message and a Retry button.
 
 ## Screenshots
-Add screenshots of the dashboard, itinerary, saved trips, comparison and mobile view here.
+<img width="1345" height="641" alt="Screenshot 2026-12-27 204907" src="https://github.com/user-attachments/assets/12282390-016a-4ab8-972f-5bc6b7d89f41" />
+
 
 ## Responsive behaviour
 Below 700px the sidebar becomes a top menu, cards stack and the forecast scrolls sideways.
